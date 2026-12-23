@@ -1,0 +1,59 @@
+{
+  "name": "@jarvis-oss/sids",
+  "version": "2.0.0-alpha.2",
+  "private": true,
+  "description": "End-to-end encrypted sync for apps that have no backend. Any storage that can list, read and create files is enough.",
+  "type": "module",
+  "license": "MIT",
+  "exports": {
+    ".": {
+      "types": "./dist/src/index.d.ts",
+      "default": "./dist/src/index.js"
+    },
+    "./yjs": {
+      "types": "./dist/src/yjs.d.ts",
+      "default": "./dist/src/yjs.js"
+    },
+    "./stores/folder": {
+      "types": "./dist/src/stores/folder.d.ts",
+      "default": "./dist/src/stores/folder.js"
+    },
+    "./stores/web": {
+      "types": "./dist/src/stores/web.d.ts",
+      "default": "./dist/src/stores/web.js"
+    },
+    "./disks/folder": {
+      "types": "./dist/src/disks/folder.d.ts",
+      "default": "./dist/src/disks/folder.js"
+    }
+  },
+  "bin": {
+    "sids-env": "./dist/examples/sids-env.js"
+  },
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "typecheck": "tsc",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json && chmod +x dist/examples/sids-env.js",
+    "prepack": "npm run build",
+    "test": "node --test tests/*.test.ts",
+    "sim": "node tests/sim.ts",
+    "bench": "tsx tests/bench.ts",
+    "speed": "node tests/speed.ts",
+    "versus": "tsx tests/versus.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.2",
+    "fake-indexeddb": "^6.2.5",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "yjs": "^13.6.27"
+  },
+  "files": [
+    "dist",
+    "PROTOCOL.md",
+    "FLAWS.md"
+  ],
+  "sideEffects": false
+}
